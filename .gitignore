@@ -1,0 +1,8 @@
+venv/
+pycache/
+*.pyc
+.env
+backend/media/
+.vscode/
+backend/db.sqlite3
+backend/backup_before_video_upload/
