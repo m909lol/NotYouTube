@@ -39,9 +39,16 @@ def main(page: ft.Page):
         prefix_icon=ft.Icons.SEARCH,
         bgcolor="#222222",
         color=WHITE,
-        border_color="#333333",
-        focused_border_color=RED,
-        border_radius=30,
+        border={
+            ft.ControlState.DEFAULT: ft.OutlineInputBorder(
+                border_radius=30,
+                side=ft.BorderSide(color="#333333"),
+            ),
+            ft.ControlState.FOCUSED: ft.OutlineInputBorder(
+                border_radius=30,
+                side=ft.BorderSide(color=RED),
+            ),
+        },
         height=45,
         expand=True,
         text_size=14,
@@ -248,7 +255,8 @@ def main(page: ft.Page):
             )
 
         page.update()
-            def show_details(video):
+
+    def show_details(video):
         content.controls.clear()
 
         video_id = video.get("id")
@@ -341,7 +349,7 @@ def main(page: ft.Page):
                     )
 
                     await player.seek(
-                        timedelta(milliseconds=target_ms)
+                        ft.Duration(milliseconds=target_ms)
                     )
 
                     seek_status.value = (
@@ -570,7 +578,8 @@ def main(page: ft.Page):
             )
 
         page.update()
-            def sidebar_item(
+
+    def sidebar_item(
         label,
         icon,
         on_click,
@@ -749,4 +758,3 @@ def main(page: ft.Page):
 
 if __name__ == "__main__":
     ft.run(main)
-    
